@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vijayasarathi M — Full-Stack &amp; Mobile Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+<style>
+  :root {
+    --bg: #0A0D14;
+    --surface: #12161F;
+    --surface-hover: #171C29;
+    --border: #232838;
+    --border-strong: #2E3547;
+    --text: #E7E9EE;
+    --muted: #8A93A6;
+    --muted-faint: #5B6274;
+    --indigo: #6C5CE7;
+    --indigo-bright: #8B7CF6;
+    --teal: #2DD4BF;
+    --violet: #A78BFA;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; margin: 0; color: var(--text); }
+  p { margin: 0 0 0.9rem; color: var(--muted); }
+  button { font-family: inherit; cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--indigo); color: #fff; }
+
+  button:focus-visible, a:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .icon { width: 1em; height: 1em; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.15em; }
+
+  .grad-text {
+    background: linear-gradient(90deg, var(--indigo-bright), var(--teal));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--teal);
+    letter-spacing: 0.02em;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 1.5rem;
+    scroll-margin-top: 70px;
+  }
+
+  /* ---- Nav ---- */
+  .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(10, 13, 20, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0.85rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--text);
+  }
+  .traffic-lights { display: flex; gap: 6px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .dot-red { background: #FF5F57; }
+  .dot-yellow { background: #FEBC2E; }
+  .dot-green { background: #28C840; }
+  .nav-path {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .nav-links { display: flex; gap: 1.6rem; }
+  .nav-link {
+    background: none; border: none; color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    transition: color 0.15s ease;
+  }
+  .nav-link:hover { color: var(--teal); }
+  .nav-toggle { display: none; background: none; border: none; color: var(--text); }
+  .nav-mobile { display: none; }
+  .nav-mobile.open {
+    display: flex; flex-direction: column;
+    padding: 0.5rem 1.5rem 1rem;
+    border-top: 1px solid var(--border);
+  }
+  .nav-mobile-link {
+    background: none; border: none; text-align: left;
+    padding: 0.6rem 0; color: var(--muted);
+    font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  @media (max-width: 760px) {
+    .nav-links { display: none; }
+    .nav-toggle { display: block; }
+    .nav-path { display: none; }
+  }
+
+  /* ---- Hero ---- */
+  .hero { padding-top: 4.5rem; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .hero-title {
+    font-size: clamp(2.1rem, 5vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.12;
+    margin-bottom: 1.2rem;
+  }
+  .hero-sub { font-size: 1.02rem; max-width: 46ch; margin-bottom: 1.8rem; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.7rem 1.15rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1px solid transparent;
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary {
+    background: linear-gradient(90deg, var(--indigo), var(--violet));
+    color: #fff;
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+  .btn-ghost:hover { background: var(--surface-hover); border-color: var(--teal); }
+
+  .term-window {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+  .term-titlebar {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    background: var(--surface-hover);
+    border-bottom: 1px solid var(--border);
+  }
+  .term-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; color: var(--muted-faint);
+    margin: 0 auto;
+  }
+  .term-body {
+    padding: 1.25rem 1.1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.86rem;
+    min-height: 140px;
+  }
+  .term-line { margin-bottom: 0.9rem; }
+  .term-row { display: flex; gap: 0.5rem; align-items: baseline; }
+  .term-prompt { color: var(--teal); }
+  .term-cmd { color: var(--text); }
+  .term-out { color: var(--muted); margin-top: 0.3rem; padding-left: 1.1rem; }
+  .cursor {
+    display: inline-block; width: 7px; height: 1em;
+    background: var(--teal);
+    margin-left: 3px;
+    animation: blink 1s step-end infinite;
+    vertical-align: text-bottom;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ---- About ---- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .about-copy p { font-size: 0.98rem; }
+  .stats-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .stats-box-head {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--teal);
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-hover);
+  }
+  .stats-list { margin: 0; padding: 0.4rem 1rem 1rem; }
+  .stats-row {
+    display: flex; justify-content: space-between; gap: 1rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.86rem;
+  }
+  .stats-row:last-child { border-bottom: none; }
+  .stats-row dt { color: var(--muted); font-family: 'JetBrains Mono', monospace; margin: 0; }
+  .stats-row dd { margin: 0; color: var(--text); font-weight: 500; text-align: right; }
+
+  /* ---- Stack ---- */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1rem;
+  }
+  .stack-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .stack-card:hover { border-color: var(--indigo-bright); transform: translateY(-2px); }
+  .stack-card-head {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem; color: var(--violet);
+    margin-bottom: 0.9rem;
+  }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    background: var(--surface-hover);
+    border: 1px solid var(--border);
+    color: var(--text);
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .chip:hover { border-color: var(--teal); color: var(--teal); }
+  .chip-small { font-size: 0.72rem; padding: 0.22rem 0.5rem; }
+
+  /* ---- Projects ---- */
+  .filter-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2rem; }
+  .filter-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--muted);
+    transition: all 0.15s ease;
+  }
+  .filter-chip:hover { border-color: var(--teal); color: var(--teal); }
+  .filter-chip.active {
+    background: var(--indigo);
+    border-color: var(--indigo);
+    color: #fff;
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.25rem;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .project-card:hover {
+    border-color: var(--indigo-bright);
+    box-shadow: 0 0 0 1px rgba(108,92,231,0.13), 0 12px 30px -14px rgba(108,92,231,0.35);
+  }
+  .project-card.hidden { display: none; }
+  .project-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted-faint);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .project-name { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .project-tagline { color: var(--teal); font-size: 0.88rem; margin-bottom: 1rem; }
+  .project-block { margin-bottom: 0.9rem; }
+  .project-label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted-faint);
+    margin-bottom: 0.3rem;
+  }
+  .project-block p { font-size: 0.87rem; margin: 0; }
+  .project-list { margin: 0; padding-left: 1.1rem; font-size: 0.87rem; color: var(--muted); }
+  .project-list li { margin-bottom: 0.2rem; }
+  .project-actions {
+    display: flex; gap: 1.2rem; margin-top: 1rem;
+    padding-top: 1rem; border-top: 1px solid var(--border);
+  }
+  .link-cta {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.82rem; font-weight: 500; color: var(--indigo-bright);
+    transition: color 0.15s ease;
+  }
+  .link-cta:hover { color: var(--teal); }
+
+  /* ---- Timeline ---- */
+  .git-log { display: flex; flex-direction: column; }
+  .git-entry { display: flex; gap: 1rem; }
+  .git-rail { display: flex; flex-direction: column; align-items: center; width: 18px; }
+  .git-node {
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--surface-hover);
+    border: 2px solid var(--indigo-bright);
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .git-node.head { background: var(--teal); border-color: var(--teal); }
+  .git-line { flex: 1; width: 2px; background: var(--border); margin: 4px 0; }
+  .git-content { padding-bottom: 2rem; }
+  .git-meta {
+    display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem; color: var(--muted-faint);
+    margin-bottom: 0.35rem;
+  }
+  .git-hash { color: var(--violet); }
+  .git-tag {
+    background: var(--surface-hover);
+    border: 1px solid var(--border);
+    padding: 0.1rem 0.45rem;
+    border-radius: 5px;
+    color: var(--muted);
+  }
+  .git-head {
+    background: rgba(45,212,191,0.13);
+    color: var(--teal);
+    padding: 0.1rem 0.45rem;
+    border-radius: 5px;
+    border: 1px solid rgba(45,212,191,0.33);
+  }
+  .git-title { font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem; }
+  .git-desc { font-size: 0.87rem; margin: 0; max-width: 60ch; }
+
+  /* ---- Contact ---- */
+  .contact-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    text-align: left;
+  }
+  .contact-prompt {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem; color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+  .contact-body { max-width: 60ch; font-size: 0.98rem; }
+  .contact-actions { margin: 1.4rem 0 1.6rem; }
+  .social-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.2rem; }
+  .social-link {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-size: 0.85rem; color: var(--muted);
+    padding: 0.5rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: all 0.15s ease;
+  }
+  .social-link:hover { color: var(--teal); border-color: var(--teal); }
+  .location-line {
+    display: flex; align-items: center; gap: 0.4rem;
+    font-size: 0.78rem; color: var(--muted-faint);
+  }
+
+  /* ---- Footer ---- */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem; color: var(--muted-faint);
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  /* ---- Reveal ---- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { transition: none; opacity: 1; transform: none; }
+    .cursor { animation: none; }
+    .stack-card, .project-card, .btn { transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================== NAV ============================== -->
+<header class="nav-wrap">
+  <div class="nav-inner">
+    <button class="nav-brand" data-nav="hero" aria-label="Go to top">
+      <span class="traffic-lights" aria-hidden="true">
+        <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+      </span>
+      <span class="nav-path">vijayasarathi@portfolio:~$</span>
+    </button>
+
+    <nav class="nav-links" aria-label="Primary">
+      <button class="nav-link" data-nav="about">./about</button>
+      <button class="nav-link" data-nav="stack">./stack</button>
+      <button class="nav-link" data-nav="projects">./projects</button>
+      <button class="nav-link" data-nav="timeline">./timeline</button>
+      <button class="nav-link" data-nav="contact">./contact</button>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <svg class="icon" viewBox="0 0 24 24" style="width:20px;height:20px;"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+  </div>
+
+  <div class="nav-mobile" id="navMobile">
+    <button class="nav-mobile-link" data-nav="about">./about</button>
+    <button class="nav-mobile-link" data-nav="stack">./stack</button>
+    <button class="nav-mobile-link" data-nav="projects">./projects</button>
+    <button class="nav-mobile-link" data-nav="timeline">./timeline</button>
+    <button class="nav-mobile-link" data-nav="contact">./contact</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================== HERO ============================== -->
+<section id="hero" class="section hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">~/vijayasarathi-m</div>
+      <h1 class="hero-title">Code that ships.<br /><span class="grad-text">Systems that scale.</span></h1>
+      <p class="hero-sub">I'm an Information Technology undergrad who builds production-shaped software — Flutter apps, React/Django platforms, and AWS-backed infrastructure, not just class projects. Every build here was scoped, built, and shipped end-to-end, solo.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-primary" data-nav="projects">
+          View work
+          <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+        <button class="btn btn-ghost" data-nav="contact">Get in touch</button>
+        
+      </div>
+    </div>
+
+    <div class="hero-terminal">
+      <div class="term-window">
+        <div class="term-titlebar">
+          <span class="traffic-lights" aria-hidden="true">
+            <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+          </span>
+          <span class="term-title">bash — vijayasarathi</span>
+        </div>
+        <div class="term-body" id="termBody"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== ABOUT ============================== -->
+<section id="about" class="section">
+  <div class="reveal"><div class="eyebrow">~/about</div></div>
+  <div class="about-grid">
+    <div class="reveal about-copy">
+      <h2 class="section-title">About me</h2>
+      <p>I'm a third-year IT student at Dr. Mahalingam College of Engineering and Technology, and somewhere between my second Flutter app and my first Django deployment, "building software" stopped being coursework and started being a habit.</p>
+      <p>My stack splits in two directions that meet in the middle: on mobile, Flutter — clean state, local persistence, interfaces that don't make users think. On the web, React on the front, Django doing the real work on the back, backed by AWS infrastructure.</p>
+      <p>I don't chase frameworks for their own sake. Every project here started as a real constraint — a paper-cup bin nobody sorts correctly, a front desk doing math by hand, a library's paper ledger — and got solved with the smallest stack that could do the job well. Understand the problem first, then reach for the tool.</p>
+    </div>
+
+    <div class="reveal">
+      <div class="stats-box">
+        <div class="stats-box-head"><span class="term-prompt">$</span> whoami --stats</div>
+        <dl class="stats-list">
+          <div class="stats-row"><dt>projects shipped</dt><dd>5</dd></div>
+          <div class="stats-row"><dt>core stacks</dt><dd>Flutter · React/Django</dd></div>
+          <div class="stats-row"><dt>cgpa (sem 1-5)</dt><dd>8.13 / 10</dd></div>
+          <div class="stats-row"><dt>internship</dt><dd>MERN @ Ether InfoTech</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== STACK ============================== -->
+<section id="stack" class="section">
+  <div class="reveal">
+    <div class="eyebrow">~/stack</div>
+    <h2 class="section-title">Tech stack</h2>
+  </div>
+  <div class="stack-grid">
+    <div class="reveal stack-card">
+      <div class="stack-card-head">
+        <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span>~/frontend</span>
+      </div>
+      <div class="chip-row">
+        <span class="chip">React</span><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">JavaScript</span><span class="chip">HTML/CSS</span>
+      </div>
+    </div>
+
+    <div class="reveal stack-card">
+      <div class="stack-card-head">
+        <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span>~/backend</span>
+      </div>
+      <div class="chip-row">
+        <span class="chip">Django</span><span class="chip">Node.js</span><span class="chip">Python</span><span class="chip">Java</span><span class="chip">C</span>
+      </div>
+    </div>
+
+    <div class="reveal stack-card">
+      <div class="stack-card-head">
+        <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        <span>~/data-and-cloud</span>
+      </div>
+      <div class="chip-row">
+        <span class="chip">MySQL</span><span class="chip">AWS S3</span><span class="chip">AWS EC2</span><span class="chip">AWS VPC</span><span class="chip">AWS CloudWatch</span>
+      </div>
+    </div>
+
+    <div class="reveal stack-card">
+      <div class="stack-card-head">
+        <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+        <span>~/tools</span>
+      </div>
+      <div class="chip-row">
+        <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Figma</span><span class="chip">Canva</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PROJECTS ============================== -->
+<section id="projects" class="section">
+  <div class="reveal">
+    <div class="eyebrow">~/projects</div>
+    <h2 class="section-title">Featured work</h2>
+  </div>
+
+  <div class="reveal">
+    <div class="filter-row" role="tablist" aria-label="Filter projects by stack">
+      <button class="filter-chip active" role="tab" aria-selected="true" data-filter="all">all</button>
+      <button class="filter-chip" role="tab" aria-selected="false" data-filter="flutter">flutter</button>
+      <button class="filter-chip" role="tab" aria-selected="false" data-filter="web">web</button>
+      <button class="filter-chip" role="tab" aria-selected="false" data-filter="fullstack">full-stack</button>
+    </div>
+  </div>
+
+  <div class="project-grid" id="projectGrid">
+
+    <article class="reveal project-card" data-categories="web fullstack">
+      <span class="project-date">Feb – Mar 2026</span>
+      <h3 class="project-name">ShopNow</h3>
+      <p class="project-tagline">An online store, wired up front-to-back.</p>
+      <div class="project-block">
+        <span class="project-label">problem</span>
+        <p>Most student e-commerce builds stop at a static product grid. ShopNow needed real cart state, an order flow, and a backend that could actually hold up under use.</p>
+      </div>
+      <div class="project-block">
+        <span class="project-label">features</span>
+        <ul class="project-list">
+          <li>Product browsing and search</li>
+          <li>Persistent cart across sessions</li>
+          <li>End-to-end order placement flow</li>
+          <li>Django REST-backed data layer</li>
+        </ul>
+      </div>
+      <div class="project-block">
+        <span class="project-label">technical highlights</span>
+        <p>React SPA frontend consuming a Django backend API, with a relational schema for products, carts, and orders in MySQL — presentation and business logic kept in clean separate layers.</p>
+      </div>
+      <div class="chip-row">
+        <span class="chip chip-small">React</span><span class="chip chip-small">Django</span><span class="chip chip-small">MySQL</span><span class="chip chip-small">REST API</span>
+      </div>
+      <div class="project-actions">
+        <a class="link-cta" href="https://github.com/VijayasarathiM" target="_blank" rel="noreferrer">
+          View code
+          <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="reveal project-card" data-categories="flutter">
+      <span class="project-date">Oct – Nov 2025</span>
+      <h3 class="project-name">Library Management System</h3>
+      <p class="project-tagline">One app, two very different users.</p>
+      <div class="project-block">
+        <span class="project-label">problem</span>
+        <p>Students and librarians want completely different things from the same catalog — one just browses, the other needs full control over records.</p>
+      </div>
+      <div class="project-block">
+        <span class="project-label">features</span>
+        <ul class="project-list">
+          <li>Role-based login for students and librarians</li>
+          <li>Add, update, and delete book records</li>
+          <li>Live catalog view</li>
+          <li>Responsive Flutter UI</li>
+        </ul>
+      </div>
+      <div class="project-block">
+        <span class="project-label">technical highlights</span>
+        <p>A single Flutter codebase branching into two role-based experiences, backed by structured CRUD operations against a persistent book-records store.</p>
+      </div>
+      <div class="chip-row">
+        <span class="chip chip-small">Flutter</span><span class="chip chip-small">Dart</span>
+      </div>
+      <div class="project-actions">
+        <a class="link-cta" href="https://github.com/VijayasarathiM" target="_blank" rel="noreferrer">
+          View code
+          <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="reveal project-card" data-categories="flutter">
+      <span class="project-date">Aug 2025</span>
+      <h3 class="project-name">To-Do List Mobile App</h3>
+      <p class="project-tagline">Task management, minus the bloat.</p>
+      <div class="project-block">
+        <span class="project-label">problem</span>
+        <p>Most to-do apps are either too bare-bones or too heavy. This one had to be fast, work offline, and hold up to daily use.</p>
+      </div>
+      <div class="project-block">
+        <span class="project-label">features</span>
+        <ul class="project-list">
+          <li>Create, update, and delete tasks</li>
+          <li>Local storage for offline persistence</li>
+          <li>Responsive layout tuned for daily use</li>
+        </ul>
+      </div>
+      <div class="project-block">
+        <span class="project-label">technical highlights</span>
+        <p>On-device local storage for offline-first performance, paired with lightweight state management for instant UI feedback on every action.</p>
+      </div>
+      <div class="chip-row">
+        <span class="chip chip-small">Flutter</span><span class="chip chip-small">Dart</span>
+      </div>
+      <div class="project-actions">
+        <a class="link-cta" href="https://github.com/VijayasarathiM" target="_blank" rel="noreferrer">
+          View code
+          <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="reveal project-card" data-categories="web">
+      <span class="project-date">May 2025</span>
+      <h3 class="project-name">Hotel Room Booking System</h3>
+      <p class="project-tagline">Front-desk math, done in the browser.</p>
+      <div class="project-block">
+        <span class="project-label">problem</span>
+        <p>Manual room selection and cost calculation is slow and error-prone. This system moves it into an interactive, instant flow.</p>
+      </div>
+      <div class="project-block">
+        <span class="project-label">features</span>
+        <ul class="project-list">
+          <li>Interactive room selection</li>
+          <li>Live cost calculation</li>
+          <li>Booking confirmation flow</li>
+          <li>Fully responsive interface</li>
+        </ul>
+      </div>
+      <div class="project-block">
+        <span class="project-label">technical highlights</span>
+        <p>Client-side calculation logic in vanilla JavaScript with no framework overhead, using direct DOM state management to keep the booking flow feeling instant.</p>
+      </div>
+      <div class="chip-row">
+        <span class="chip chip-small">HTML</span><span class="chip chip-small">CSS</span><span class="chip chip-small">JavaScript</span>
+      </div>
+      <div class="project-actions">
+        <a class="link-cta" href="https://github.com/VijayasarathiM" target="_blank" rel="noreferrer">
+          View code
+          <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="reveal project-card" data-categories="flutter">
+      <span class="project-date">Mar – Apr 2025</span>
+      <h3 class="project-name">Paper Cup Disposal App</h3>
+      <p class="project-tagline">A small app, built for a real habit problem.</p>
+      <div class="project-block">
+        <span class="project-label">problem</span>
+        <p>Eco-friendly disposal only works if the interface doesn't get in the way. The app makes the right action the easy one.</p>
+      </div>
+      <div class="project-block">
+        <span class="project-label">features</span>
+        <ul class="project-list">
+          <li>Clean, guided disposal flow</li>
+          <li>Minimal-friction interface</li>
+          <li>Built for habit formation over feature count</li>
+        </ul>
+      </div>
+      <div class="project-block">
+        <span class="project-label">technical highlights</span>
+        <p>Built end-to-end in Flutter with the interaction design prioritized over feature density — fewer taps, clearer intent.</p>
+      </div>
+      <div class="chip-row">
+        <span class="chip chip-small">Flutter</span><span class="chip chip-small">Dart</span>
+      </div>
+      <div class="project-actions">
+        <a class="link-cta" href="https://github.com/VijayasarathiM" target="_blank" rel="noreferrer">
+          View code
+          <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============================== TIMELINE ============================== -->
+<section id="timeline" class="section">
+  <div class="reveal">
+    <div class="eyebrow">~/timeline</div>
+    <h2 class="section-title">git log --oneline --graph</h2>
+  </div>
+
+  <div class="git-log">
+    <div class="reveal git-entry">
+      <div class="git-rail"><span class="git-node"></span><span class="git-line"></span></div>
+      <div class="git-content">
+        <div class="git-meta">
+          <svg class="icon" viewBox="0 0 24 24" style="width:13px;height:13px;"><circle cx="12" cy="12" r="4"/><line x1="1.05" y1="12" x2="7" y2="12"/><line x1="17.01" y1="12" x2="22.96" y2="12"/></svg>
+          <span class="git-hash"></span>
+          <span class="git-tag">main</span>
+          <span class="git-head">HEAD</span>
+          <span class="git-date">2023 – 2027</span>
+        </div>
+        <h3 class="git-title">B.Tech, Information Technology</h3>
+        <p class="git-desc">Dr Mahalingam College of Engineering and Technology, Pollachi. CGPA 8.13 through semester 5.</p>
+      </div>
+    </div>
+
+    <div class="reveal git-entry">
+      <div class="git-rail"><span class="git-node"></span><span class="git-line"></span></div>
+      <div class="git-content">
+        <div class="git-meta">
+          <svg class="icon" viewBox="0 0 24 24" style="width:13px;height:13px;"><circle cx="12" cy="12" r="4"/><line x1="1.05" y1="12" x2="7" y2="12"/><line x1="17.01" y1="12" x2="22.96" y2="12"/></svg>
+          <span class="git-hash"></span>
+          <span class="git-tag">feature/internship</span>
+          <span class="git-date">Jun 2025</span>
+        </div>
+        <h3 class="git-title">MERN Stack Development Intern — Ether InfoTech</h3>
+        <p class="git-desc">Contributed to the development and maintenance of responsive, user-facing web pages, Coimbatore.</p>
+      </div>
+    </div>
+
+    <div class="reveal git-entry">
+      <div class="git-rail"><span class="git-node"></span><span class="git-line"></span></div>
+      <div class="git-content">
+        <div class="git-meta">
+          <svg class="icon" viewBox="0 0 24 24" style="width:13px;height:13px;"><circle cx="12" cy="12" r="4"/><line x1="1.05" y1="12" x2="7" y2="12"/><line x1="17.01" y1="12" x2="22.96" y2="12"/></svg>
+          <span class="git-hash"></span>
+          <span class="git-tag">credentials</span>
+          <span class="git-date">2025</span>
+        </div>
+        <h3 class="git-title">Certifications</h3>
+        <p class="git-desc">Oracle Fusion Cloud Applications HCM · Ethical Hacking · NPTEL — Industry 4.0 and Industrial IoT.</p>
+      </div>
+    </div>
+
+    <div class="reveal git-entry">
+      <div class="git-rail"><span class="git-node"></span></div>
+      <div class="git-content">
+        <div class="git-meta">
+          <svg class="icon" viewBox="0 0 24 24" style="width:13px;height:13px;"><circle cx="12" cy="12" r="4"/><line x1="1.05" y1="12" x2="7" y2="12"/><line x1="17.01" y1="12" x2="22.96" y2="12"/></svg>
+          <span class="git-hash"></span>
+          <span class="git-tag">beyond-the-ide</span>
+          <span class="git-date">2025</span>
+        </div>
+        <h3 class="git-title">Outside the classroom</h3>
+        <p class="git-desc">Won Tech Escape quiz · 24-hour hackathon at SRIT (shipped a mobile app) · TATA Crucible Campus Quiz · Industrial Visit Coordinator.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CONTACT ============================== -->
+<section id="contact" class="section">
+  <div class="reveal">
+    <div class="contact-box">
+      <div class="eyebrow">~/contact</div>
+      <div class="contact-prompt"><span class="term-prompt">$</span> send --message "let's build something"<span class="cursor"></span></div>
+      <h2 class="section-title">Have a role, a project, or just a good problem? Let's talk.</h2>
+      <p class="contact-body">I'm looking for internship and collaboration opportunities where I can work across the stack — web, mobile, or cloud. If that's what you've got, my inbox is open.</p>
+
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=vijaysarathi2708@gmail.com" target="_blank" rel="noreferrer">
+          <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          vijaysarathi2708@gmail.com
+        </a>
+      </div>
+
+      <div class="social-row">
+        <a class="social-link" href="https://github.com/VijayasarathiM" target="_blank" rel="noreferrer" aria-label="GitHub">
+          <svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px;"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a class="social-link" href="https://www.linkedin.com/in/vijayasarathi-m-" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+          <svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px;"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          <span>LinkedIn</span>
+        </a>
+        <a class="social-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=vijaysarathi2708@gmail.com" target="_blank" rel="noreferrer" aria-label="Email">
+          <svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>Email</span>
+        </a>
+      </div>
+
+      <div class="location-line">
+        <svg class="icon" viewBox="0 0 24 24" style="width:13px;height:13px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Pollachi, Tamil Nadu, India
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <span>vijayasarathi@portfolio:~$ <span class="cursor"></span></span>
+  <span>Built with HTML, CSS &amp; JS — © 2026</span>
+</footer>
+
+<script>
+  /* ---------- Mobile nav toggle ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var navMobile = document.getElementById('navMobile');
+  navToggle.addEventListener('click', function () {
+    var open = navMobile.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+  });
+
+  /* ---------- Smooth-scroll nav ---------- */
+  document.querySelectorAll('[data-nav]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var target = document.getElementById(el.getAttribute('data-nav'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      navMobile.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ---------- Hero terminal typewriter (whoami only) ---------- */
+  var termBody = document.getElementById('termBody');
+  var line = { cmd: 'whoami', out: 'Vijayasarathi M — Full-Stack & Mobile Engineer' };
+  var termStarted = false;
+
+  function typeTerminal() {
+    if (termStarted) return;
+    termStarted = true;
+
+    var lineEl = document.createElement('div');
+    lineEl.className = 'term-line';
+    var row = document.createElement('div');
+    row.className = 'term-row';
+    var prompt = document.createElement('span');
+    prompt.className = 'term-prompt';
+    prompt.textContent = '$';
+    var cmdSpan = document.createElement('span');
+    cmdSpan.className = 'term-cmd';
+    var cursor1 = document.createElement('span');
+    cursor1.className = 'cursor';
+    row.appendChild(prompt);
+    row.appendChild(cmdSpan);
+    row.appendChild(cursor1);
+    lineEl.appendChild(row);
+
+    var outDiv = document.createElement('div');
+    outDiv.className = 'term-out';
+    outDiv.style.display = 'none';
+    lineEl.appendChild(outDiv);
+
+    termBody.appendChild(lineEl);
+
+    var i = 0;
+    (function typeCmd() {
+      if (i <= line.cmd.length) {
+        cmdSpan.textContent = line.cmd.slice(0, i);
+        i++;
+        setTimeout(typeCmd, 34);
+      } else {
+        cursor1.remove();
+        setTimeout(typeOut, 260);
+      }
+    })();
+
+    function typeOut() {
+      outDiv.style.display = 'block';
+      var cursor2 = document.createElement('span');
+      cursor2.className = 'cursor';
+      outDiv.appendChild(cursor2);
+      var j = 0;
+      (function step() {
+        if (j <= line.out.length) {
+          outDiv.textContent = line.out.slice(0, j);
+          outDiv.appendChild(cursor2);
+          j++;
+          setTimeout(step, 14);
+        } else {
+          cursor2.remove();
+          var finalRow = document.createElement('div');
+          finalRow.className = 'term-row';
+          finalRow.style.marginTop = '0.9rem';
+          var p2 = document.createElement('span');
+          p2.className = 'term-prompt';
+          p2.textContent = '$';
+          var cur3 = document.createElement('span');
+          cur3.className = 'cursor';
+          finalRow.appendChild(p2);
+          finalRow.appendChild(cur3);
+          termBody.appendChild(finalRow);
+        }
+      })();
+    }
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(function (el) { io.observe(el); });
+
+  /* trigger hero terminal once hero is visible */
+  var heroSection = document.getElementById('hero');
+  var heroIO = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        typeTerminal();
+        heroIO.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+  heroIO.observe(heroSection);
+
+  /* ---------- Project filter ---------- */
+  var filterChips = document.querySelectorAll('.filter-chip');
+  var projectCards = document.querySelectorAll('.project-card');
+  filterChips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      filterChips.forEach(function (c) {
+        c.classList.remove('active');
+        c.setAttribute('aria-selected', 'false');
+      });
+      chip.classList.add('active');
+      chip.setAttribute('aria-selected', 'true');
+
+      var filter = chip.getAttribute('data-filter');
+      projectCards.forEach(function (card) {
+        var cats = card.getAttribute('data-categories').split(' ');
+        if (filter === 'all' || cats.indexOf(filter) !== -1) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
